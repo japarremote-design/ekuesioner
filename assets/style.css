@@ -210,3 +210,4 @@ table.mini th{background:#f4f8f5}
 .qr{width:96px;height:96px;flex:none}
 .qr img,.qr canvas{width:96px!important;height:96px!important}
 .login{max-width:380px;margin:40px auto}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}

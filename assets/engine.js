@@ -50,7 +50,7 @@
   }
   const legendBox = (lines) => `<details class="legend"><summary>Keterangan kode</summary><ul>${lines.filter(Boolean).map((l) => `<li>${l}</li>`).join('')}</ul></details>`;
   const fieldInputs = (base, o) => (o.fields || (o.other ? [{ k: 'txt', ph: o.ph || 'sebutkan' }] : [])).map((f) =>
-    `<input class="inp sm" ${f.num ? 'type="number" inputmode="numeric"' : 'type="text"'} data-p="${esc(base + '__' + o.v + '__' + f.k)}" placeholder="${esc(f.ph || '')}">`).join('');
+    `<input class="inp sm" ${f.num ? 'type="number" inputmode="numeric" min="1950" max="2100"' : 'type="text"'} data-p="${esc(base + '__' + o.v + '__' + f.k)}" placeholder="${esc(f.ph || '')}">`).join('');
 
   function optList(q, kind) {
     const one = kind === 'one';
@@ -254,7 +254,11 @@
       case 'radio': {
         if (!need(v)) { if (!q.optional) errs.push('Pilih salah satu.'); break; }
         const o = allOpts(q).find((x) => x.v === v);
-        (o && (o.fields || (o.other ? [{ k: 'txt' }] : [])) || []).forEach((f) => { if (!need(String(A[`${q.id}__${v}__${f.k}`] ?? '').trim())) errs.push('Lengkapi isian pada pilihan yang dicentang.'); });
+        (o && (o.fields || (o.other ? [{ k: 'txt' }] : [])) || []).forEach((f) => {
+          const x = String(A[`${q.id}__${v}__${f.k}`] ?? '').trim();
+          if (!need(x)) errs.push('Lengkapi isian pada pilihan yang dicentang.');
+          else if (f.num && !(/^\d{4}$/.test(x) && +x >= 1950 && +x <= 2100)) errs.push('Isi tahun dengan 4 angka, mis. 2025.');
+        });
         break;
       }
       case 'check': {
@@ -342,7 +346,7 @@
         case 'check':
           allOpts(q).forEach((o) => {
             const key = String(o.v).startsWith(q.id.replace(/-/g, '')) || String(o.v).startsWith(q.id + '-') ? o.v : `${q.id}_${o.v}`;
-            add(key, `${q.label} — ${o.l}`, (A) => (vis(A) ? ((A[q.id] || []).includes(o.v) ? 1 : 0) : ''), '1=dipilih; 0=tidak');
+            add(key, `${q.label} — ${o.l}`, (A) => (vis(A) ? ((Array.isArray(A[q.id]) ? A[q.id] : []).includes(o.v) ? 1 : 0) : ''), '1=dipilih; 0=tidak');
             if (o.other) add(key + '_txt', `${q.label} — ${o.l} (keterangan)`, (A) => A[`${q.id}__${o.v}__txt`] ?? '');
           });
           break;
@@ -411,7 +415,7 @@
             html = esc(lab(q.options, v)) + (extra.length ? ` — <i>${esc(extra.join(', '))}</i>` : ''); break;
           }
           case 'check': {
-            const v = A[q.id] || []; const opts = allOpts(q);
+            const v = Array.isArray(A[q.id]) ? A[q.id] : []; const opts = allOpts(q);
             html = v.length ? `<ul>${v.map((x) => { const o = opts.find((y) => y.v === x); const t = A[`${q.id}__${x}__txt`]; return `<li>${esc(o ? (/[A-Z]/.test(o.v) ? o.v + ' ' : '') + o.l : x)}${t ? ` — <i>${esc(t)}</i>` : ''}</li>`; }).join('')}</ul>` : '—';
             break;
           }

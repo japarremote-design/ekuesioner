@@ -22,10 +22,18 @@ I. Katimker · II. Koordinator BPP · III. PPL, ditambah Daftar Periksa Dokument
    |---|---|
    | `GITHUB_TOKEN` | token dari langkah 2 |
    | `GITHUB_REPO` | `owner/nama-repo-data` |
-   | `ADMIN_PIN` | PIN admin (min. 6 digit) |
+   | `ADMIN_PIN` | PIN admin, **minimal 10 karakter** campuran huruf & angka |
    | `GITHUB_BRANCH` | *(opsional)* default `main` |
    | `DATA_PATH` | *(opsional)* default `data.json` |
+   | `SESSION_SECRET` | *(opsional)* rahasia tanda tangan sesi admin; default diturunkan dari token |
 5. Redeploy. Buka `/admin`, masuk dengan PIN, cek tab **Tautan & QR**.
+
+## Keamanan
+- Login admin: 5× PIN salah per jaringan → dikunci 15 menit; 20× salah per jam dari mana saja → semua login dikunci 30 menit. Hitungan & log masuk/unduh ada di `auth.json` (repo data).
+- Setelah masuk, admin memakai token sesi 2 jam (PIN tidak disimpan di browser).
+- Server hanya menyimpan isian yang sesuai skema kuesioner, teks dipotong, dan menolak jawaban yang belum lengkap. Batas 30 kiriman/jam per jaringan + jebakan bot.
+- Pustaka xlsx & qrcode disajikan lokal (`assets/vendor`), CSP ketat tanpa skrip luar.
+- Jawaban yang dihapus tetap ada di riwayat git repo data — jangan jadikan repo data publik.
 
 ## Catatan
 - Isian responden tersimpan otomatis di perangkat (bisa dilanjutkan bila terputus). Tombol kirim dobel tidak membuat data ganda.

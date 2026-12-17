@@ -3,14 +3,14 @@
   const E = window.EKQ; const X = window.EKQE; const UI = window.EKQUI;
   const $ = (id) => document.getElementById(id);
   const TYPES = E.ORDER.concat(['dokumentasi']);
-  const D = { pin: null, responses: [], trash: [], updated: null };
+  const D = { token: null, responses: [], trash: [], updated: null };
   const fmt = (iso) => (iso ? new Date(iso).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
   const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* abaikan */ } } };
 
   async function api(payload) {
-    const r = await fetch('api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ pin: D.pin }, payload)) });
+    const r = await fetch('api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ token: D.token }, payload)) });
     const j = await r.json().catch(() => ({}));
-    if (r.status === 401) { ss.set('ekq_pin', null); }
+    if (r.status === 401 && payload.action !== 'login' && D.token) { expired(); }
     if (!r.ok || !j.ok) { const e = new Error(j.error || `Server ${r.status}`); e.status = r.status; throw e; }
     return j;
   }
@@ -19,17 +19,31 @@
 
   // ---------- login ----------
   $('lf').addEventListener('submit', async (e) => {
-    e.preventDefault(); D.pin = $('pin').value.trim(); if (!D.pin) return;
+    e.preventDefault(); const pin = $('pin').value.trim(); if (!pin) return;
     const done = UI.loading('Memeriksa PIN …');
-    try { await load(true); done(); ss.set('ekq_pin', D.pin); enter(); }
+    try {
+      const j = await api({ action: 'login', pin });
+      D.token = j.token; ss.set('ekq_tok', JSON.stringify({ t: j.token, exp: j.exp })); $('pin').value = '';
+      await load(true); done(); enter();
+      if (j.weak) UI.modal({ icon: 'warn', title: 'PIN admin terlalu pendek', html: 'Ganti <b>ADMIN_PIN</b> di Environment Variables Vercel dengan minimal 10 karakter campuran huruf dan angka, lalu Redeploy.', buttons: [{ label: 'Mengerti', primary: true }] });
+    }
     catch (err) { done(); UI.modal({ icon: 'err', title: 'Tidak bisa masuk', html: X.esc(err.message), buttons: [{ label: 'Coba lagi', primary: true }] }); }
   });
-  $('logout').addEventListener('click', () => { ss.set('ekq_pin', null); location.reload(); });
+  $('logout').addEventListener('click', () => { ss.set('ekq_tok', null); location.reload(); });
+  let expShown = false;
+  function expired() {
+    ss.set('ekq_tok', null); D.token = null; if (expShown) return; expShown = true;
+    UI.modal({ icon: 'warn', title: 'Sesi berakhir', html: 'Demi keamanan, sesi admin berlaku 2 jam. Silakan masuk lagi.', buttons: [{ label: 'Masuk lagi', primary: true }], dismiss: false }).then(() => location.reload());
+  }
   function enter() { $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false; renderAll(); }
 
   async function load(quiet) {
-    const j = await api({ action: 'list' });
-    D.responses = j.responses || []; D.trash = j.trash || []; D.updated = j.updated;
+    const all = async (which) => {
+      let items = []; let off = 0; let total = 0;
+      do { const j = await api({ action: 'list', which, offset: off }); items = items.concat(j.items || []); total = j.total; off += (j.items || []).length; D.updated = j.updated; if (!(j.items || []).length) break; } while (off < total);
+      return items;
+    };
+    D.responses = await all('responses'); D.trash = await all('trash');
     if (!quiet) renderAll();
   }
 
@@ -88,10 +102,12 @@
   });
 
   // ---------- unduh ----------
+  const cellSafe = (v) => (v.length > 32000 ? v.slice(0, 32000) + ' …(dipotong)' : v);
   $('reload').addEventListener('click', async () => { const done = UI.loading('Memuat …'); try { await load(); done(); UI.toast('Data terbaru dimuat'); } catch (err) { done(); UI.modal({ icon: 'err', title: 'Gagal memuat', html: X.esc(err.message) }); } });
   const stamp = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
   function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
-  $('json').addEventListener('click', () => download(`e-kuesioner-${stamp()}.json`, new Blob([JSON.stringify({ responses: D.responses, trash: D.trash }, null, 1)], { type: 'application/json' })));
+  const logExport = (what) => api({ action: 'log', what }).catch(() => {});
+  $('json').addEventListener('click', () => logExport('json') && download(`e-kuesioner-${stamp()}.json`, new Blob([JSON.stringify({ responses: D.responses, trash: D.trash }, null, 1)], { type: 'application/json' })));
   $('xls').addEventListener('click', () => {
     if (!window.XLSX) return UI.modal({ icon: 'err', title: 'Pustaka Excel belum termuat', html: 'Periksa koneksi internet lalu muat ulang halaman.' });
     const wb = XLSX.utils.book_new(); const book = [['Sheet', 'Kolom', 'Pertanyaan / keterangan', 'Kode']];
@@ -100,7 +116,7 @@
       const list = D.responses.filter((r) => r.type === t);
       const meta = [['no', 'Nomor urut'], ['id', 'Kode kiriman'], ['waktu_kirim', 'Waktu kirim (WIB)'], ['durasi_menit', 'Lama pengisian (menit)']];
       const head = meta.map((m) => m[0]).concat(cols.map((c) => c.key));
-      const rows = list.map((r, i) => [i + 1, r.id, fmt(r.at), r.dur ?? ''].concat(cols.map((c) => { try { return c.get(r.answers); } catch (e) { return ''; } })));
+      const rows = list.map((r, i) => [i + 1, r.id, fmt(r.at), r.dur ?? ''].concat(cols.map((c) => { try { const v = c.get(r.answers); return typeof v === 'string' ? cellSafe(v) : v; } catch (e) { return ''; } })));
       const ws = XLSX.utils.aoa_to_sheet([head].concat(rows));
       ws['!freeze'] = { xSplit: 0, ySplit: 1 };
       const sheet = f.short.slice(0, 31);
@@ -111,6 +127,7 @@
     const kb = XLSX.utils.aoa_to_sheet(book); kb['!cols'] = [{ wch: 16 }, { wch: 18 }, { wch: 90 }, { wch: 60 }];
     XLSX.utils.book_append_sheet(wb, kb, 'Kodebook');
     XLSX.writeFile(wb, `e-kuesioner-${stamp()}.xlsx`);
+    logExport('xlsx');
   });
 
   // ---------- dokumentasi ----------
@@ -140,7 +157,7 @@
     if (bad) { await UI.modal({ icon: 'warn', title: 'Belum lengkap', html: `Ada ${bad} isian yang perlu dilengkapi.` }); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const done = UI.loading('Menyimpan …');
     try {
-      const r = await fetch('api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'dokumentasi', pin: D.pin, answers: DA }) });
+      const r = await fetch('api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'dokumentasi', token: D.token, answers: DA }) });
       const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.error || `Server ${r.status}`);
       await load(); done(); $('dform').hidden = true;
       UI.modal({ icon: 'ok', title: 'Tersimpan', html: 'Daftar periksa dokumentasi sudah disimpan.' });
@@ -165,6 +182,6 @@
   });
 
   // ---------- auto masuk ----------
-  const saved = ss.get('ekq_pin');
-  if (saved) { D.pin = saved; load(true).then(enter).catch(() => { ss.set('ekq_pin', null); }); }
+  let saved = null; try { saved = JSON.parse(ss.get('ekq_tok') || 'null'); } catch (e) { saved = null; }
+  if (saved && saved.t && saved.exp > Date.now()) { D.token = saved.t; load(true).then(enter).catch(() => { ss.set('ekq_tok', null); D.token = null; }); } else ss.set('ekq_tok', null);
 })();

@@ -121,7 +121,7 @@
     try {
       const r = await fetch('api/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: form.id, answers: S.A, started: S.started, cid: S.cid }),
+        body: JSON.stringify({ type: form.id, answers: S.A, started: S.started, cid: S.cid, hp: ($('hp_web') || {}).value || '' }),
       });
       const j = await r.json().catch(() => ({}));
       done();
