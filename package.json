@@ -1,0 +1,8 @@
+{
+  "name": "e-kuesioner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "e-Kuesioner pembinaan penyuluh pertanian Bangkalan — Vercel + data.json GitHub",
+  "engines": { "node": ">=18" }
+}

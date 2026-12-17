@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>e-Kuesioner · Pembinaan Penyuluh Pertanian Bangkalan</title>
+<meta name="description" content="Kuesioner online penelitian tesis Magister PSDA Universitas Trunojoyo Madura — pembinaan kinerja penyuluh pertanian Kabupaten Bangkalan.">
+<meta name="theme-color" content="#16674a">
+<meta property="og:title" content="e-Kuesioner Pembinaan Penyuluh Pertanian Bangkalan">
+<meta property="og:description" content="Kuesioner untuk Katimker, Koordinator BPP, dan PPL — isi online, ± 25–35 menit.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></div>
+  <div class="brand"><b>e-Kuesioner</b><span>Pembinaan Penyuluh Pertanian · Bangkalan</span></div>
+</div></header>
+<div class="hero"><div class="wrap">
+  <div class="hero-card">
+    <div class="kicker">Penelitian Tesis · Magister PSDA UTM</div>
+    <h1 id="judul"></h1>
+    <p class="muted" style="margin:0">Peneliti: <span id="peneliti"></span>. Jawaban dirahasiakan dan hanya untuk penelitian.</p>
+  </div>
+</div></div>
+<main class="wrap" style="padding-top:6px;padding-bottom:20px">
+  <p style="margin:16px 2px 0;font-weight:700">Pilih kuesioner sesuai jabatan Bapak/Ibu:</p>
+  <div class="cards" id="cards"></div>
+  <div class="info">Isian tersimpan otomatis di perangkat. Bila terputus, buka lagi tautan yang sama dari HP/laptop yang sama untuk melanjutkan.</div>
+</main>
+<footer>Powered by <a href="https://qfazdigital.my.id" target="_blank" rel="noopener">qfazdigital.my.id</a></footer>
+<script src="assets/schema.js"></script>
+<script>
+  const E = window.EKQ;
+  document.getElementById('judul').textContent = E.JUDUL;
+  document.getElementById('peneliti').textContent = E.PENELITI;
+  const hasDraft = (id) => { try { return !!localStorage.getItem('ekq_draft_' + id); } catch (e) { return false; } };
+  document.getElementById('cards').innerHTML = E.ORDER.map((id) => {
+    const f = E.FORMS[id];
+    return `<a class="kcard" href="isi?k=${id}"><span class="no">${f.no}</span><b>${f.short}</b><small>${f.who}</small><small>± ${f.minutes} menit</small>${hasDraft(id) ? '<span class="draft">ada isian tersimpan</span>' : ''}<span class="go">Mulai isi →</span></a>`;
+  }).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin · e-Kuesioner</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16674a">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></a>
+  <div class="brand"><b>Admin e-Kuesioner</b><span>Rekap jawaban responden</span></div>
+  <div class="act"><button class="btn ghost sm" id="logout" hidden>Keluar</button></div>
+</div></header>
+
+<main class="wrap" style="padding-bottom:40px">
+  <div id="login" class="login paper">
+    <h1 style="font-size:19px">Masuk admin</h1>
+    <p class="muted" style="font-size:14px">Masukkan PIN admin.</p>
+    <form id="lf"><input class="inp" id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required>
+    <button class="btn primary" style="width:100%;margin-top:10px" type="submit">Masuk</button></form>
+  </div>
+
+  <div id="app" hidden>
+    <div class="tabs" id="tabs">
+      <button data-tab="sum" class="on">Ringkasan</button>
+      <button data-tab="data">Data responden</button>
+      <button data-tab="dok">Dokumentasi BPP</button>
+      <button data-tab="link">Tautan & QR</button>
+    </div>
+
+    <section data-pane="sum">
+      <div class="stats" id="stats"></div>
+      <div class="panel"><div class="toolbar"><b style="margin-right:auto">Unduh data</b>
+        <button class="btn primary sm" id="xls">⬇ Excel (siap olah SPSS)</button>
+        <button class="btn ghost sm" id="json">⬇ JSON cadangan</button>
+        <button class="btn ghost sm" id="reload">↻ Muat ulang</button></div>
+        <p class="muted" style="font-size:13px;margin:8px 0 0">Excel berisi satu sheet per kuesioner (satu baris = satu responden, kolom berkode) dan sheet <b>Kodebook</b> berisi arti setiap kolom & kode.</p>
+      </div>
+      <div class="panel"><h3>Sebaran per BPP</h3><div id="perbpp"></div></div>
+    </section>
+
+    <section data-pane="data" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <select class="inp" id="ftype"></select>
+          <input class="inp" id="fq" type="search" placeholder="Cari nama / BPP / kode">
+          <label style="font-size:14px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="ftrash"> Sampah</label>
+        </div>
+      </div>
+      <div class="panel"><table class="t" id="tbl"></table></div>
+    </section>
+
+    <section data-pane="dok" hidden>
+      <div class="panel"><div class="toolbar"><b style="margin-right:auto">Daftar periksa dokumentasi</b><button class="btn primary sm" id="dnew">+ Isi untuk BPP</button></div>
+        <p class="muted" style="font-size:13px;margin:8px 0 0">Diisi peneliti untuk setiap BPP sampel. Satu bukti per kegiatan sudah cukup; ketiadaan bukti dicatat sebagai temuan.</p></div>
+      <div id="dform" hidden></div>
+      <div class="panel"><table class="t" id="dtbl"></table></div>
+    </section>
+
+    <section data-pane="link" hidden>
+      <div class="panel" id="links"></div>
+    </section>
+  </div>
+</main>
+<footer>Powered by <a href="https://qfazdigital.my.id" target="_blank" rel="noopener">qfazdigital.my.id</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="assets/schema.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
