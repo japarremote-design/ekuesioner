@@ -87,7 +87,7 @@
     G('Mengarahkan', [
       ['M1', 'menyampaikan target dan prioritas kerja kepada Koordinator BPP dengan jelas'],
       ['M2', 'menjelaskan petunjuk teknis atau aturan program'],
-      ['M3', 'membantu menurunkan target kabupaten menjadi rencana kerja BPP'],
+      ['M3', 'membantu breakdown target kabupaten menjadi rencana kerja BPP'],
       ['M4', 'menyusun atau menyepakati rencana kerja bersama Koordinator BPP']]),
     G('Mendampingi', [
       ['D1', 'turun ke BPP atau ke lapangan bersama Koordinator BPP'],
@@ -113,7 +113,7 @@
     G('Mengarahkan', [
       ['M1', 'menyampaikan target dan prioritas kerja dengan jelas'],
       ['M2', 'menjelaskan petunjuk teknis atau aturan program'],
-      ['M3', 'membantu menurunkan target kabupaten menjadi rencana kerja BPP'],
+      ['M3', 'membantu breakdown target kabupaten menjadi rencana kerja BPP'],
       ['M4', 'menyusun atau menyepakati rencana kerja bersama saya']]),
     G('Mendampingi', [
       ['D1', 'turun ke lapangan atau ke BPP bersama saya'],
@@ -139,7 +139,7 @@
     G('Mengarahkan', [
       ['M1', 'menyampaikan target dan prioritas kerja kepada PPL dengan jelas'],
       ['M2', 'menjelaskan petunjuk teknis atau aturan program'],
-      ['M3', 'membantu PPL menurunkan target menjadi rencana kerja wilayah binaan'],
+      ['M3', 'membantu PPL breakdown target menjadi rencana kerja wilayah binaan'],
       ['M4', 'menyusun atau menyepakati rencana kerja bersama PPL']]),
     G('Mendampingi', [
       ['D1', 'ikut turun ke lapangan bersama PPL'],
