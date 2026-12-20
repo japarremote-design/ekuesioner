@@ -46,9 +46,9 @@
   function chips(path, opts, extra = '') {
     opts = normOpts(opts);
     return `<div class="chips" data-p="${esc(path)}" data-kind="many"${extra}>${opts.map((o) =>
-      `<button type="button" data-v="${esc(o.v)}" title="${esc(o.l)}">${esc(o.v)}</button>`).join('')}</div>`;
+      `<button type="button" data-v="${esc(o.v)}" title="${esc(o.l)}"><b>${esc(o.v)}</b> ${esc(o.sub || o.l)}</button>`).join('')}</div>`;
   }
-  const legendBox = (lines) => `<details class="legend"><summary>Keterangan kode</summary><ul>${lines.filter(Boolean).map((l) => `<li>${l}</li>`).join('')}</ul></details>`;
+  const legendBox = (lines) => `<details class="legend" open><summary>Keterangan kode</summary><ul>${lines.filter(Boolean).map((l) => `<li>${l}</li>`).join('')}</ul></details>`;
   const fieldInputs = (base, o) => (o.fields || (o.other ? [{ k: 'txt', ph: o.ph || 'sebutkan' }] : [])).map((f) =>
     `<input class="inp sm" ${f.num ? 'type="number" inputmode="numeric" min="1950" max="2100"' : 'type="text"'} data-p="${esc(base + '__' + o.v + '__' + f.k)}" placeholder="${esc(f.ph || '')}">`).join('');
 
@@ -83,9 +83,8 @@
       case 'check': body = optList(q, 'many') + (q.max ? `<div class="counter" data-count="${q.id}" data-max="${q.max}"></div>` : ''); break;
       case 'codereason': {
         const opts = normOpts(q.options);
-        body = `<div class="chips one" data-p="${q.id}|kode" data-kind="one"${q.from ? ` data-from="${q.from}"` : ''}>${opts.map((o) => `<button type="button" data-v="${esc(o.v)}" title="${esc(o.l)}">${esc(o.v)}</button>`).join('')}</div>
-          <div class="codelabel" data-codelabel="${q.id}"></div>
-          <textarea class="inp" rows="2" data-p="${q.id}|alasan" placeholder="alasannya …"></textarea>`;
+        body = `${q.from ? '<div class="hint" style="margin:-4px 0 8px">Pilihan di bawah mengikuti kendala yang dicentang di atas.</div>' : ''}<div class="opts" data-p="${q.id}|kode" data-kind="one"${q.from ? ` data-from="${q.from}"` : ''}>${opts.map((o) => `<button type="button" class="opt" data-v="${esc(o.v)}"><span class="box rd"></span><span class="ol"><b>${esc(o.v)}</b> · ${esc(o.l)}</span></button>`).join('')}</div>
+          <textarea style="margin-top:8px" class="inp" rows="2" data-p="${q.id}|alasan" placeholder="alasannya …"></textarea>`;
         break;
       }
       case 'wadah': {

@@ -102,7 +102,8 @@ textarea.inp{resize:vertical}
 .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:3px;max-width:310px}
 .cells.single .seg button{padding:9px 8px}
 .chips{display:flex;gap:5px;flex-wrap:wrap}
-.chips button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:13.5px;font-weight:700;transition:all .12s}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:500;transition:all .12s;text-align:left}
+.chips button b{font-weight:800}
 .chips button.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .chips.one button.on{background:var(--g);border-color:var(--g)}
 .codelabel{font-size:13.5px;color:var(--g);font-weight:600;margin:6px 0}

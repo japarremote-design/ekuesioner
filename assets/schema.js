@@ -165,7 +165,7 @@
     G('Mengarahkan', [
       ['M1', 'menyampaikan target dan prioritas kerja dengan jelas'],
       ['M2', 'menjelaskan petunjuk teknis atau aturan program'],
-      ['M3', 'membantu menurunkan target menjadi rencana kerja di wilayah binaan saya'],
+      ['M3', 'membantu breakdown target menjadi rencana kerja di wilayah binaan saya'],
       ['M4', 'menyusun atau menyepakati rencana kerja bersama saya']]),
     G('Mendampingi', [
       ['D1', 'ikut turun ke lapangan bersama saya'],
@@ -225,18 +225,18 @@
 
   // ---------- kode kendala ----------
   const KENDALA_K = [
-    ['K1', 'Tidak ada pedoman atau SOP pembinaan'], ['K2', 'Kewenangan Katimker atau koordinator tidak jelas'],
-    ['K3', 'Instruksi datang langsung dari pusat ke PPL tanpa melalui jenjang'], ['K4', 'Beban program dan target terlalu banyak'],
-    ['K5', 'Sarana, kendaraan, atau biaya operasional terbatas'], ['K6', 'Jumlah BPP dan jarak yang harus dijangkau'],
-    ['K7', 'Waktu saya terbatas karena tugas lain'], ['K8', 'Kemampuan manajerial koordinator belum merata'],
-    ['K9', 'Kemauan atau keterbukaan koordinator kurang'], { v: 'K10', l: 'Lainnya', other: true },
+    ['K1', 'Tidak ada pedoman atau SOP pembinaan', 'tak ada SOP'], ['K2', 'Kewenangan Katimker atau koordinator tidak jelas', 'kewenangan tak jelas'],
+    ['K3', 'Instruksi datang langsung dari pusat ke PPL tanpa melalui jenjang', 'instruksi langsung ke PPL'], ['K4', 'Beban program dan target terlalu banyak', 'beban target'],
+    ['K5', 'Sarana, kendaraan, atau biaya operasional terbatas', 'sarana/biaya terbatas'], ['K6', 'Jumlah BPP dan jarak yang harus dijangkau', 'jumlah BPP & jarak'],
+    ['K7', 'Waktu saya terbatas karena tugas lain', 'waktu terbatas'], ['K8', 'Kemampuan manajerial koordinator belum merata', 'kemampuan koordinator'],
+    ['K9', 'Kemauan atau keterbukaan koordinator kurang', 'keterbukaan koordinator'], { v: 'K10', l: 'Lainnya', other: true },
   ];
   const KENDALA_F_KOORD = [
-    ['F1', 'Tidak ada pedoman atau SOP pembinaan'], ['F2', 'Kewenangan koordinator tidak jelas atau tidak diakui'],
-    ['F3', 'Instruksi datang langsung ke PPL tanpa melalui koordinator'], ['F4', 'Beban program dan target terlalu banyak'],
-    ['F5', 'Sarana, kendaraan, atau biaya operasional terbatas'], ['F6', 'Jarak dan sebaran wilayah binaan'],
-    ['F7', 'Waktu saya terbatas karena juga memegang wilayah binaan'], ['F8', 'Kemampuan teknis atau manajerial saya belum memadai'],
-    ['F9', 'Kemauan atau keterbukaan PPL kurang'], { v: 'F10', l: 'Lainnya', other: true },
+    ['F1', 'Tidak ada pedoman atau SOP pembinaan', 'tak ada SOP'], ['F2', 'Kewenangan koordinator tidak jelas atau tidak diakui', 'kewenangan tak jelas'],
+    ['F3', 'Instruksi datang langsung ke PPL tanpa melalui koordinator', 'instruksi langsung ke PPL'], ['F4', 'Beban program dan target terlalu banyak', 'beban target'],
+    ['F5', 'Sarana, kendaraan, atau biaya operasional terbatas', 'sarana/biaya terbatas'], ['F6', 'Jarak dan sebaran wilayah binaan', 'jarak wilayah'],
+    ['F7', 'Waktu saya terbatas karena juga memegang wilayah binaan', 'waktu terbatas'], ['F8', 'Kemampuan teknis atau manajerial saya belum memadai', 'kemampuan saya'],
+    ['F9', 'Kemauan atau keterbukaan PPL kurang', 'keterbukaan PPL'], { v: 'F10', l: 'Lainnya', other: true },
   ];
   const KENDALA_F_PPL = [
     ['F1', 'Tidak ada pedoman atau SOP pembinaan'], ['F2', 'Kewenangan koordinator tidak jelas'],
@@ -311,7 +311,7 @@
       ] },
       { code: 'G', title: 'Kendala dalam Membina Koordinator BPP', items: [
         { type: 'check', id: 'G', label: 'Kendala yang Bapak/Ibu alami', hint: 'centang semua yang dialami', optional: true, options: KENDALA_K },
-        { type: 'codereason', id: 'K-11', label: 'K-11. Kendala paling berat (kode dan alasan)', from: 'G', options: KENDALA_K, requireIfFrom: true },
+        { type: 'codereason', id: 'K-11', label: 'K-11. Kendala paling berat (pilih satu dari yang dicentang, lalu tulis alasannya)', from: 'G', options: KENDALA_K, requireIfFrom: true },
       ] },
       { code: 'H', title: 'Pertanyaan Tambahan', items: [
         { type: 'check', id: 'H1', label: 'Dasar aturan atau penugasan yang Bapak/Ibu pakai saat membina Koordinator BPP', hint: 'boleh lebih dari satu',
@@ -358,8 +358,8 @@
         { type: 'check', id: 'B10b', label: 'B10b. Agenda yang biasanya dibahas', hint: 'boleh lebih dari satu', options: AGENDA_BPP, showIf: 'BII|B1|ada=1' },
         { type: 'radio', id: 'B10c', label: 'B10c. Hasil rakor ditindaklanjuti dan dicek pada rakor berikutnya', options: SKT3, inline: true, showIf: 'BII|B1|ada=1' },
         { type: 'check', id: 'B10d', label: 'B10d. Yang biasanya hadir', hint: 'boleh lebih dari satu', showIf: 'BII|B1|ada=1',
-          options: [['B10d-1', 'seluruh PPL'], ['B10d-2', 'sebagian PPL'], { v: 'B10d-3', l: 'ada pihak lain (POPT, mantri tani, kepala desa)', other: true, ph: 'sebutkan' }] },
-        { type: 'codereason', id: 'B11', label: 'B11. Wadah yang paling efektif untuk membina PPL (kode dan alasan)', options: wadahCodes(WADAH_KE_PPL, SHORT_W) },
+          options: [['B10d-1', 'seluruh PPL'], ['B10d-2', 'sebagian PPL'], { v: 'B10d-3', l: 'ada pihak lain (POPT, PLD (Petugas Lapangan Dinas), kepala desa)', other: true, ph: 'sebutkan' }] },
+        { type: 'codereason', id: 'B11', label: 'B11. Wadah yang paling efektif untuk membina PPL (pilih satu, lalu tulis alasannya)', options: WADAH_KE_PPL.map((r) => [r[0], r[1]]) },
         { type: 'radio', id: 'B12', label: 'B12. Seberapa sering instruksi dari kabupaten atau pusat sampai langsung ke PPL tanpa melalui Bapak/Ibu?', options: SKS, inline: true },
         { type: 'radio', id: 'B12b', label: 'Bila terjadi, apa yang biasanya Bapak/Ibu lakukan?', showIf: 'B12=1,2',
           options: [['1', 'membahas dan menindaklanjuti bersama PPL'], ['2', 'membiarkan PPL menjalankan sendiri'], { v: '3', l: 'lainnya', other: true }] },
@@ -394,7 +394,7 @@
       ] },
       { code: 'F', title: 'Kendala dalam Membina PPL', items: [
         { type: 'check', id: 'F', label: 'Kendala yang Bapak/Ibu alami', hint: 'centang semua yang dialami', optional: true, options: KENDALA_F_KOORD },
-        { type: 'codereason', id: 'F-11', label: 'F-11. Kendala paling berat (kode dan alasan)', from: 'F', options: KENDALA_F_KOORD, requireIfFrom: true },
+        { type: 'codereason', id: 'F-11', label: 'F-11. Kendala paling berat (pilih satu dari yang dicentang, lalu tulis alasannya)', from: 'F', options: KENDALA_F_KOORD, requireIfFrom: true },
       ] },
       { code: 'G', title: 'Pertanyaan Tambahan', items: [
         { type: 'check', id: 'G1', label: 'G1. Dasar aturan atau penugasan yang Bapak/Ibu pakai saat membina PPL', hint: 'boleh lebih dari satu',
@@ -442,7 +442,7 @@
         { type: 'radio', id: 'B10a', label: 'B10a. Rakor rutin (B1) diadakan setiap', options: JADWAL_RAKOR, inline: true, showIf: 'B|B1|ada=1' },
         { type: 'check', id: 'B10b', label: 'B10b. Agenda yang biasanya dibahas', hint: 'boleh lebih dari satu', options: AGENDA_BPP, showIf: 'B|B1|ada=1' },
         { type: 'radio', id: 'B10c', label: 'B10c. Hasil rakor ditindaklanjuti dan dicek pada rakor berikutnya', options: SKT3, inline: true, showIf: 'B|B1|ada=1' },
-        { type: 'codereason', id: 'B11', label: 'B11. Wadah yang paling membantu pekerjaan Bapak/Ibu (kode dan alasan)', options: wadahCodes(WADAH_PPL, SHORT_B_PPL) },
+        { type: 'codereason', id: 'B11', label: 'B11. Wadah yang paling membantu pekerjaan Bapak/Ibu (pilih satu, lalu tulis alasannya)', options: WADAH_PPL.map((r) => [r[0], r[1]]) },
         { type: 'radio', id: 'B12', label: 'B12. Apakah ada instruksi dari kabupaten atau pusat yang langsung sampai kepada Bapak/Ibu tanpa melalui Koordinator BPP?', options: SKS, inline: true },
         { type: 'radio', id: 'B12b', label: 'Bila ada, apakah Koordinator BPP kemudian membahas atau menindaklanjutinya?', options: SKT3, inline: true, showIf: 'B12=1,2' },
       ] },
@@ -473,7 +473,7 @@
       ] },
       { code: 'F', title: 'Kendala Pembinaan', items: [
         { type: 'check', id: 'F', label: 'Kendala yang Bapak/Ibu rasakan', hint: 'centang semua yang dirasakan', optional: true, options: KENDALA_F_PPL },
-        { type: 'codereason', id: 'F-11', label: 'F-11. Kendala paling berat (kode dan alasan)', from: 'F', options: KENDALA_F_PPL, requireIfFrom: true },
+        { type: 'codereason', id: 'F-11', label: 'F-11. Kendala paling berat (pilih satu dari yang dicentang, lalu tulis alasannya)', from: 'F', options: KENDALA_F_PPL, requireIfFrom: true },
       ] },
       { code: 'G', title: 'Pertanyaan Tambahan', items: [
         { type: 'matrix', id: 'G1', label: 'G1. Seberapa jelas cara kinerja Bapak/Ibu dinilai (SKP/IKI) oleh atasan penilai?', rows: [['SKP', 'Penilaian kinerja (SKP/IKI)']],
