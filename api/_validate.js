@@ -41,6 +41,7 @@ export function sanitize(type, raw) {
     switch (q.type) {
       case 'text': put(out, id, str(A[id], LIM.text)); break;
       case 'textarea': put(out, id, str(A[id], LIM.textarea)); break;
+      case 'tel': { const t = str(A[id], 20); if (t && /^\+?[0-9][0-9 \-]{7,18}$/.test(t)) out[id] = t; break; }
       case 'date': { const s = str(A[id], 10); if (s && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + 'T00:00:00Z')) && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s) out[id] = s; break; }
       case 'number': put(out, id, numIn(A[id], q.min, q.max)); break;
       case 'numbers': { const src = obj(A[id]); const o = {}; q.fields.forEach((f) => put(o, f.k, numIn(src[f.k], 0, f.max))); put(out, id, Object.keys(o).length ? o : undefined); break; }

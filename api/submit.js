@@ -30,6 +30,7 @@ export default async function handler(req, res) {
     const rec = {
       id: fakeId(),
       type,
+      sv: 2, // versi skema (revisi 4: agenda rakor +2 pilihan)
       at: now.toISOString(),
       dur: durMin > 0 && durMin <= 24 * 60 ? Math.round(durMin * 100) / 100 : null, // menit; di luar 0–24 jam dianggap tidak diketahui
       cid: typeof b.cid === 'string' && /^[a-z0-9]{6,40}$/i.test(b.cid) ? b.cid : undefined,

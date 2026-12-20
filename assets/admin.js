@@ -43,7 +43,7 @@
       do { const j = await api({ action: 'list', which, offset: off }); items = items.concat(j.items || []); total = j.total; off += (j.items || []).length; D.updated = j.updated; if (!(j.items || []).length) break; } while (off < total);
       return items;
     };
-    D.responses = await all('responses'); D.trash = await all('trash');
+    D.responses = (await all('responses')).map(X.migrate); D.trash = (await all('trash')).map(X.migrate);
     if (!quiet) renderAll();
   }
 

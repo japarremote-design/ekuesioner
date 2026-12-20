@@ -76,6 +76,7 @@
       case 'info': return `<div class="info">${q.html}</div>`;
       case 'text': body = `<input class="inp" type="text" data-p="${q.id}" placeholder="${esc(q.placeholder || '')}" autocomplete="off">`; break;
       case 'date': body = `<input class="inp" type="date" data-p="${q.id}">`; break;
+      case 'tel': body = `<input class="inp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" data-p="${q.id}" placeholder="${esc(q.placeholder || '')}">`; break;
       case 'textarea': body = `<textarea class="inp" rows="3" data-p="${q.id}" placeholder="tulis singkat …"></textarea>`; break;
       case 'number': body = `<div class="numrow"><input class="inp num" type="number" inputmode="numeric" data-p="${q.id}" min="${q.min ?? 0}" max="${q.max ?? ''}"><span class="unit">${esc(q.unit || '')}</span></div>`; break;
       case 'numbers': body = `<div class="numrow">${q.fields.map((f) => `<input class="inp num" type="number" inputmode="numeric" data-p="${q.id}|${f.k}" min="0" max="${f.max ?? ''}"><span class="unit">${esc(f.unit)}</span>`).join('')}</div>`; break;
@@ -89,7 +90,7 @@
       }
       case 'wadah': {
         const rows = normRows(q.rows);
-        body = legendBox([L.FREQ, L.BUKTI]) + `<div class="grid">${rows.map((r) => `
+        body = (q.note ? `<div class="info note">${esc(q.note)}</div>` : '') + legendBox([L.FREQ, L.BUKTI]) + `<div class="grid">${rows.map((r) => `
           <div class="row" data-row="${r.c}">
             <div class="rh"><span class="code">${r.c}</span><span>${esc(r.l)}</span></div>
             ${r.other ? `<div class="sub" data-when="${q.id}|${r.c}|ada=1"><input class="inp sm" type="text" data-p="${q.id}|${r.c}|txt" placeholder="sebutkan wadahnya"></div>` : ''}
@@ -243,6 +244,12 @@
     switch (q.type) {
       case 'text': case 'textarea': case 'date':
         if (!q.optional && !need(String(v ?? '').trim())) errs.push('Wajib diisi.'); break;
+      case 'tel': {
+        const t = String(v ?? '').trim();
+        if (!t) { if (!q.optional) errs.push('Wajib diisi.'); }
+        else if (!/^\+?[0-9][0-9 \-]{7,18}$/.test(t)) errs.push('Isi nomor HP yang benar, mis. 081234567890.');
+        break;
+      }
       case 'number':
         if (!need(v)) { if (!q.optional) errs.push('Wajib diisi.'); }
         else if (isNaN(+v) || +v < (q.min ?? 0) || (q.max != null && +v > q.max)) errs.push(`Isi angka ${q.min ?? 0}–${q.max}.`);
@@ -335,7 +342,7 @@
       const vis = (A) => cond(A, q.showIf);
       switch (q.type) {
         case 'info': break;
-        case 'text': case 'textarea': case 'date': add(q.id, q.label, (A) => A[q.id] ?? ''); break;
+        case 'text': case 'textarea': case 'date': case 'tel': add(q.id, q.label, (A) => A[q.id] ?? ''); break;
         case 'number': add(q.id, `${q.label} (${q.unit})`, (A) => (A[q.id] !== undefined ? +A[q.id] : '')); break;
         case 'numbers': q.fields.forEach((f) => add(`${q.id}_${f.k}`, `${q.label} (${f.unit})`, (A) => { const x = getP(A, `${q.id}|${f.k}`); return x !== undefined ? +x : ''; })); break;
         case 'radio':
@@ -404,7 +411,7 @@
         if (q.type === 'info' || !cond(A, q.showIf)) return;
         let html = '';
         switch (q.type) {
-          case 'text': case 'textarea': case 'date': html = esc(A[q.id] || '—'); break;
+          case 'text': case 'textarea': case 'date': case 'tel': html = esc(A[q.id] || '—'); break;
           case 'number': html = A[q.id] !== undefined ? `${esc(A[q.id])} ${esc(q.unit)}` : '—'; break;
           case 'numbers': html = q.fields.map((f) => `${esc(getP(A, `${q.id}|${f.k}`) ?? '–')} ${esc(f.unit)}`).join(', '); break;
           case 'radio': {
@@ -436,5 +443,17 @@
     return out.join('');
   }
 
-  window.EKQE = { esc, normOpts, normRows, getP, setP, cond, renderQ, refresh, bind, validateQ, validateSection, validateAll, columns, readable, findQ };
+  // Jawaban lama (sebelum agenda rakor ditambah 2 pilihan): kode -7/-8 bergeser menjadi -9/-10
+  function migrate(rec) {
+    if (!rec || rec.sv >= 2 || !rec.answers) return rec;
+    const A = JSON.parse(JSON.stringify(rec.answers));
+    [['W10b', 'W10'], ['B10b', 'B10b']].forEach(([id, p]) => {
+      if (!Array.isArray(A[id])) return;
+      A[id] = A[id].map((v) => (v === `${p}-7` ? `${p}-9` : v === `${p}-8` ? `${p}-10` : v));
+      const ok = `${id}__${p}-8__txt`; if (ok in A) { A[`${id}__${p}-10__txt`] = A[ok]; delete A[ok]; }
+    });
+    return Object.assign({}, rec, { answers: A, sv: 2 });
+  }
+
+  window.EKQE = { migrate, esc, normOpts, normRows, getP, setP, cond, renderQ, refresh, bind, validateQ, validateSection, validateAll, columns, readable, findQ };
 })();

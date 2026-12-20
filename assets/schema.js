@@ -65,7 +65,9 @@
   const AGENDA_BPP = [
     ['B10b-1', 'program/target dari kabupaten'], ['B10b-2', 'pembagian tugas'], ['B10b-3', 'laporan capaian tiap PPL'],
     ['B10b-4', 'masalah lapangan dan pemecahannya'], ['B10b-5', 'pemeriksaan data/laporan'], ['B10b-6', 'materi teknis'],
-    ['B10b-7', 'pengelolaan lahan, air, atau lingkungan'], { v: 'B10b-8', l: 'lainnya', other: true },
+    ['B10b-7', 'latihan kemampuan PPL (bergiliran menjadi MC, moderator, presentasi, dll.)'],
+    ['B10b-8', 'motivasi atau penguatan semangat (misalnya quotes, kisah inspiratif, dll.)'],
+    ['B10b-9', 'pengelolaan lahan, air, atau lingkungan'], { v: 'B10b-10', l: 'lainnya', other: true },
   ];
   const WAJIB_CATAT = (p) => [
     [p + '-1', 'daftar hadir'], [p + '-2', 'notulen'], [p + '-3', 'catatan supervisi'], [p + '-4', 'rencana tindak lanjut'],
@@ -192,36 +194,36 @@
 
   // ---------- wadah ----------
   const WADAH_KATIMKER = [
-    ['W1', 'Rapat koordinasi (rakor) rutin dengan Koordinator BPP'], ['W2', 'Rapat evaluasi capaian BPP'],
+    ['W1', 'Rapat koordinasi (rakor) rutin dengan Koordinator BPP'], ['W2', 'Rapat evaluasi capaian BPP khusus (di luar rakor rutin)'],
     ['W3', 'Kunjungan ke BPP atau ke lapangan'], ['W4', 'Bimbingan atau diskusi perorangan (tatap muka)'],
     ['W5', 'Arahan melalui grup WhatsApp'], ['W6', 'Pesan atau telepon pribadi'],
-    ['W7', 'Pelatihan atau berbagi pengetahuan'], ['W8', 'Arahan tertulis (surat, format, juknis)'],
+    ['W7', 'Pelatihan atau berbagi pengetahuan (sesi tersendiri)'], ['W8', 'Arahan tertulis (surat, format, juknis)'],
     ['W9', 'Lainnya', { other: true }],
   ];
   const WADAH_DARI_KATIMKER = [
-    ['B1', 'Rapat koordinasi (rakor) rutin dengan para Koordinator BPP'], ['B2', 'Rapat evaluasi capaian BPP'],
+    ['B1', 'Rapat koordinasi (rakor) rutin dengan para Koordinator BPP'], ['B2', 'Rapat evaluasi capaian BPP khusus (di luar rakor rutin)'],
     ['B3', 'Kunjungan Katimker ke BPP atau ke lapangan'], ['B4', 'Bimbingan atau diskusi perorangan (tatap muka)'],
     ['B5', 'Arahan melalui grup WhatsApp'], ['B6', 'Pesan atau telepon pribadi'],
-    ['B7', 'Pelatihan atau berbagi pengetahuan'], ['B8', 'Arahan tertulis (surat, format, juknis)'],
+    ['B7', 'Pelatihan atau berbagi pengetahuan (sesi tersendiri)'], ['B8', 'Arahan tertulis (surat, format, juknis)'],
     ['B9', 'Lainnya', { other: true }],
   ];
   const WADAH_KE_PPL = [
-    ['B1', 'Rapat koordinasi (rakor) rutin di BPP'], ['B2', 'Rapat evaluasi capaian kerja PPL'],
+    ['B1', 'Rapat koordinasi (rakor) rutin di BPP'], ['B2', 'Rapat evaluasi capaian kerja PPL khusus (di luar rakor rutin)'],
     ['B3', 'Kunjungan lapangan bersama PPL'], ['B4', 'Bimbingan atau diskusi perorangan (tatap muka)'],
     ['B5', 'Arahan melalui grup WhatsApp'], ['B6', 'Pesan atau telepon pribadi'],
-    ['B7', 'Pelatihan internal atau berbagi pengetahuan di BPP'], ['B8', 'Arahan tertulis (surat, format, juknis)'],
+    ['B7', 'Pelatihan internal atau berbagi pengetahuan di BPP (sesi tersendiri)'], ['B8', 'Arahan tertulis (surat, format, juknis)'],
     ['B9', 'Lainnya', { other: true }],
   ];
   const WADAH_PPL = [
-    ['B1', 'Rapat koordinasi (rakor) rutin di BPP'], ['B2', 'Rapat evaluasi capaian kerja'],
+    ['B1', 'Rapat koordinasi (rakor) rutin di BPP'], ['B2', 'Rapat evaluasi capaian kerja khusus (di luar rakor rutin)'],
     ['B3', 'Kunjungan lapangan bersama ke petani/poktan'], ['B4', 'Bimbingan atau diskusi perorangan (tatap muka)'],
     ['B5', 'Arahan melalui grup WhatsApp'], ['B6', 'Pesan atau telepon pribadi'],
-    ['B7', 'Pelatihan internal atau berbagi pengetahuan di BPP'], ['B8', 'Arahan tertulis (surat, format, juknis yang dibagikan)'],
+    ['B7', 'Pelatihan internal atau berbagi pengetahuan di BPP (sesi tersendiri)'], ['B8', 'Arahan tertulis (surat, format, juknis yang dibagikan)'],
     ['B9', 'Lainnya', { other: true }],
   ];
   const wadahCodes = (rows, short) => rows.map((r, i) => [r[0], short[i]]);
-  const SHORT_W = ['rakor rutin', 'rapat evaluasi', 'kunjungan BPP/lapangan', 'bimbingan perorangan', 'grup WhatsApp', 'pesan/telepon pribadi', 'pelatihan/berbagi pengetahuan', 'arahan tertulis', 'lainnya'];
-  const SHORT_B_PPL = ['rakor rutin', 'rapat evaluasi', 'kunjungan lapangan bersama', 'bimbingan perorangan', 'grup WhatsApp', 'pesan/telepon pribadi', 'pelatihan/berbagi pengetahuan', 'arahan tertulis', 'lainnya'];
+  const SHORT_W = ['rakor rutin', 'rapat evaluasi khusus', 'kunjungan BPP/lapangan', 'bimbingan perorangan', 'grup WhatsApp', 'pesan/telepon pribadi', 'pelatihan (sesi tersendiri)', 'arahan tertulis', 'lainnya'];
+  const SHORT_B_PPL = ['rakor rutin', 'rapat evaluasi khusus', 'kunjungan lapangan bersama', 'bimbingan perorangan', 'grup WhatsApp', 'pesan/telepon pribadi', 'pelatihan (sesi tersendiri)', 'arahan tertulis', 'lainnya'];
 
   // ---------- kode kendala ----------
   const KENDALA_K = [
@@ -245,6 +247,13 @@
     ['F7', 'Waktu koordinator terbatas karena juga memegang wilayah binaan'], ['F8', 'Kemampuan teknis atau manajerial koordinator belum memadai'],
     ['F9', 'Saya sendiri kurang terbuka atau kurang aktif meminta pembinaan'], { v: 'F10', l: 'Lainnya', other: true },
   ];
+
+  const wawancara = (code) => ({ code, title: 'Kesediaan Wawancara', items: [
+    { type: 'info', html: 'Peneliti akan melakukan wawancara singkat (sekitar 30–45 menit) dengan sebagian responden untuk mendalami jawaban kuesioner ini.' },
+    { type: 'radio', id: 'WW', label: 'Apakah Bapak/Ibu bersedia diwawancarai?', options: [['1', 'Ya, bersedia'], ['0', 'Tidak']], inline: true },
+    { type: 'text', id: 'WW_nama', label: 'Nama', showIf: 'WW=1' },
+    { type: 'tel', id: 'WW_hp', label: 'No. HP/WhatsApp', placeholder: 'mis. 0812xxxxxxxx', showIf: 'WW=1', hint: 'Kontak hanya digunakan untuk menghubungi Bapak/Ibu dan tidak dicantumkan dalam laporan penelitian.' },
+  ] });
 
   const JUDUL = 'Pengembangan Model Pembinaan Kinerja Penyuluh Pertanian Berorientasi Pengelolaan Sumber Daya Alam Berkelanjutan pada Masa Transformasi Kelembagaan di Kabupaten Bangkalan';
   const intro = (target, menit, extra) =>
@@ -283,10 +292,10 @@
       ] },
       { code: 'C', title: 'Wadah Pembinaan kepada Koordinator BPP', items: [
         { type: 'wadah', id: 'C', label: 'Wadah yang Bapak/Ibu gunakan untuk membina Koordinator BPP sejak Januari 2026',
-          hint: 'Isi setiap baris. Bila wadah tidak pernah dipakai, pilih Tidak — kolom lain otomatis dikosongkan.', rows: WADAH_KATIMKER },
+          hint: 'Isi setiap baris. Bila wadah tidak pernah dipakai, pilih Tidak — kolom lain otomatis dikosongkan.', note: 'Hitung sebagai wadah tersendiri hanya bila dilaksanakan sebagai kegiatan terpisah. Evaluasi, pelatihan, atau diskusi yang berlangsung di dalam rakor tidak ditulis di baris W2 atau W7, tetapi dicentang pada agenda rakor (W10).', rows: WADAH_KATIMKER },
         { type: 'radio', id: 'W10a', label: 'W10. Rakor dengan Koordinator BPP diadakan setiap', options: JADWAL_RAKOR, inline: true, showIf: 'C|W1|ada=1' },
         { type: 'check', id: 'W10b', label: 'Agenda rakor yang biasanya dibahas', hint: 'boleh lebih dari satu', showIf: 'C|W1|ada=1',
-          options: [['W10-1', 'program/target'], ['W10-2', 'pembagian target per BPP'], ['W10-3', 'laporan capaian BPP'], ['W10-4', 'masalah lapangan'], ['W10-5', 'pemeriksaan data'], ['W10-6', 'materi teknis'], ['W10-7', 'pengelolaan lahan, air, atau lingkungan'], { v: 'W10-8', l: 'lainnya', other: true }] },
+          options: [['W10-1', 'program/target'], ['W10-2', 'pembagian target per BPP'], ['W10-3', 'laporan capaian BPP'], ['W10-4', 'masalah lapangan'], ['W10-5', 'pemeriksaan data'], ['W10-6', 'materi teknis'], ['W10-7', 'latihan kemampuan peserta (bergiliran menjadi MC, moderator, presentasi, dll.)'], ['W10-8', 'motivasi atau penguatan semangat (misalnya quotes, kisah inspiratif, dll.)'], ['W10-9', 'pengelolaan lahan, air, atau lingkungan'], { v: 'W10-10', l: 'lainnya', other: true }] },
       ] },
       { code: 'D', title: 'Pembinaan yang Bapak/Ibu Lakukan kepada Koordinator BPP', items: [
         { type: 'pembinaan', id: 'D', subject: 'Saya …', wadah: wadahCodes(WADAH_KATIMKER, SHORT_W),
@@ -323,6 +332,7 @@
         { type: 'check', id: 'H4', label: 'Kemampuan yang paling penting dimiliki Koordinator BPP agar dapat membina PPL', hint: 'pilih paling banyak 3', max: 3, options: KEMAMPUAN_KOORD('H4') },
         { type: 'matrix', id: 'H5', label: 'Dibandingkan sebelum penyuluh dialihkan ke Kementerian Pertanian (sebelum 2026), pembinaan penyuluh di kabupaten sekarang', rows: ASPEK, cols: [{ k: 'v', l: '', opts: BANDING }] },
       ] },
+      wawancara('I'),
     ],
   };
 
@@ -352,8 +362,8 @@
       ] },
       { code: 'B', title: 'Wadah Pembinaan', items: [
         { type: 'info', html: 'Bagian ini terdiri atas dua tabel. Isi <strong>keduanya</strong>: B-I tentang pembinaan yang Bapak/Ibu <strong>terima dari Katimker</strong>, B-II tentang pembinaan yang Bapak/Ibu <strong>lakukan kepada PPL</strong>. Kode B1–B9 dipakai lagi di Bagian C1 dan C2.' },
-        { type: 'wadah', id: 'BI', label: 'B-I. Wadah pembinaan yang Bapak/Ibu terima dari Katimker', rows: WADAH_DARI_KATIMKER, buktiLabel: 'Ada notulen, daftar hadir, atau foto?' },
-        { type: 'wadah', id: 'BII', label: 'B-II. Wadah pembinaan yang Bapak/Ibu lakukan kepada PPL', rows: WADAH_KE_PPL, buktiLabel: 'Ada notulen, daftar hadir, atau foto?' },
+        { type: 'wadah', id: 'BI', label: 'B-I. Wadah pembinaan yang Bapak/Ibu terima dari Katimker', note: 'Hitung sebagai wadah tersendiri hanya bila dilaksanakan sebagai kegiatan terpisah. Evaluasi atau pelatihan yang berlangsung di dalam rakor tidak ditulis di baris B2 atau B7.', rows: WADAH_DARI_KATIMKER, buktiLabel: 'Ada notulen, daftar hadir, atau foto?' },
+        { type: 'wadah', id: 'BII', label: 'B-II. Wadah pembinaan yang Bapak/Ibu lakukan kepada PPL', note: 'Hitung sebagai wadah tersendiri hanya bila dilaksanakan sebagai kegiatan terpisah. Evaluasi, pelatihan, atau diskusi yang berlangsung di dalam rakor tidak ditulis di baris B2 atau B7, tetapi dicentang pada agenda rakor (B10b).', rows: WADAH_KE_PPL, buktiLabel: 'Ada notulen, daftar hadir, atau foto?' },
         { type: 'radio', id: 'B10a', label: 'B10a. Rakor rutin yang Bapak/Ibu pimpin di BPP diadakan setiap', options: JADWAL_RAKOR, inline: true, showIf: 'BII|B1|ada=1' },
         { type: 'check', id: 'B10b', label: 'B10b. Agenda yang biasanya dibahas', hint: 'boleh lebih dari satu', options: AGENDA_BPP, showIf: 'BII|B1|ada=1' },
         { type: 'radio', id: 'B10c', label: 'B10c. Hasil rakor ditindaklanjuti dan dicek pada rakor berikutnya', options: SKT3, inline: true, showIf: 'BII|B1|ada=1' },
@@ -407,6 +417,7 @@
         { type: 'check', id: 'G5', label: 'G5. Kemampuan yang paling penting dimiliki Koordinator BPP agar dapat membina PPL', hint: 'pilih paling banyak 3', max: 3, options: KEMAMPUAN_KOORD('G5') },
         { type: 'textarea', id: 'G6', label: 'G6. Selain kegiatan di Bagian C, apa lagi yang menurut Bapak/Ibu perlu diatur dalam SOP pembinaan?', optional: true },
       ] },
+      wawancara('H'),
     ],
   };
 
@@ -438,7 +449,7 @@
         { type: 'numbers', id: 'A11', label: 'Jumlah desa dan poktan binaan', fields: [{ k: 'desa', unit: 'desa', max: 50 }, { k: 'poktan', unit: 'poktan', max: 500 }] },
       ] },
       { code: 'B', title: 'Wadah Pembinaan dari Koordinator BPP', items: [
-        { type: 'wadah', id: 'B', label: 'Wadah yang digunakan Koordinator BPP untuk membina Bapak/Ibu sejak Januari 2026', rows: WADAH_PPL, buktiLabel: 'Ada notulen, daftar hadir, atau foto?' },
+        { type: 'wadah', id: 'B', label: 'Wadah yang digunakan Koordinator BPP untuk membina Bapak/Ibu sejak Januari 2026', note: 'Hitung sebagai wadah tersendiri hanya bila dilaksanakan sebagai kegiatan terpisah. Evaluasi, pelatihan, atau diskusi yang berlangsung di dalam rakor tidak ditulis di baris B2 atau B7, tetapi dicentang pada agenda rakor (B10b).', rows: WADAH_PPL, buktiLabel: 'Ada notulen, daftar hadir, atau foto?' },
         { type: 'radio', id: 'B10a', label: 'B10a. Rakor rutin (B1) diadakan setiap', options: JADWAL_RAKOR, inline: true, showIf: 'B|B1|ada=1' },
         { type: 'check', id: 'B10b', label: 'B10b. Agenda yang biasanya dibahas', hint: 'boleh lebih dari satu', options: AGENDA_BPP, showIf: 'B|B1|ada=1' },
         { type: 'radio', id: 'B10c', label: 'B10c. Hasil rakor ditindaklanjuti dan dicek pada rakor berikutnya', options: SKT3, inline: true, showIf: 'B|B1|ada=1' },
@@ -486,6 +497,7 @@
           cols: [{ k: 'pernah', l: 'Pernah dibina khusus?', opts: YT }, { k: 'perlu', l: 'Seberapa perlu', opts: PERLU, legend: SCALE_NOTE.perlu }] },
         { type: 'check', id: 'G5', label: 'G5. Kemampuan yang paling penting dimiliki Koordinator BPP agar dapat membina PPL', hint: 'pilih paling banyak 3', max: 3, options: KEMAMPUAN_KOORD('G5') },
       ] },
+      wawancara('H'),
     ],
   };
 
